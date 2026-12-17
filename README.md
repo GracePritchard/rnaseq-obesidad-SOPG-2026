@@ -24,7 +24,6 @@ El análisis sigue las etapas y herramientas recomendadas en la actividad. Las e
 | **Cuantificación** | Salmon, tximport | `2_Cuantificacion.sh`, `3_edgeR.R` / `3_DESeq2.R` |
 | **Análisis de expresión diferencial** | edgeR o DESeq2 | `3_edgeR.R` / `3_DESeq2.R` |
 | **Visualización** | ggplot2, pheatmap | `3_edgeR.R` / `3_DESeq2.R` |
-| **Enriquecimiento** (opcional) | *pendiente* | |
 
 
 ## Autores
