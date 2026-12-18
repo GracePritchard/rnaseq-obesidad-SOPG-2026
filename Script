@@ -1,0 +1,136 @@
+# Script para visualizar si los fastq se encuentran contaminados y como arreglarlos
+# Recalcar que los fastq sin arreglar dan buenos en el control de calidad, por eso no se ven en ese paso. Tampoco son detectados por Salmon
+
+# En datos paired-end la lectura nº i del fichero R1 y la lectura nº i del R2
+# deben ser las dos mitades del MISMO fragmento (mismo nombre, terminado en /1
+# y /2). Los alineadores emparejan por posición, así que si los ficheros están
+# desordenados el alineamiento sale mal (o, si tienen distinto nº de lecturas,
+# Rsubread se detiene con el error "two input files have different amounts of
+# reads"). Comprobamos:
+#   - nº de lecturas en R1 y R2
+#   - % de posiciones en las que R1 y R2 tienen el mismo nombre de fragmento
+#   - lecturas "/2" metidas en el R1 y lecturas "/1" metidas en el R2
+#   - lecturas repetidas
+
+comprobar_pares <- function(r1, r2, muestra) {
+  id1 <- as.character(id(readFastq(r1)))
+  id2 <- as.character(id(readFastq(r2)))
+  base1 <- sub("/[12]$", "", id1)
+  base2 <- sub("/[12]$", "", id2)
+  n <- min(length(base1), length(base2))
+  completos <- intersect(sub("/1$", "", id1[grepl("/1$", id1)]),
+                         sub("/2$", "", id2[grepl("/2$", id2)]))
+  data.frame(
+    Muestra               = muestra,
+    Lecturas_R1           = length(id1),
+    Lecturas_R2           = length(id2),
+    Pct_pares_en_orden    = round(100 * mean(base1[1:n] == base2[1:n]), 1),
+    Lecturas_2_en_R1      = sum(grepl("/2$", id1)),
+    Lecturas_1_en_R2      = sum(grepl("/1$", id2)),
+    Lecturas_repetidas    = sum(duplicated(id1)) + sum(duplicated(id2)),
+    Pares_completos       = length(completos)
+  )
+}
+
+pares <- do.call(rbind, lapply(seq_len(nrow(muestras)), function(i)
+  comprobar_pares(muestras$R1[i], muestras$R2[i], muestras$Sample[i])))
+print(pares, row.names = FALSE)
+write.csv2(pares, file.path(dir_res, "01b_comprobacion_pares.csv"), row.names = FALSE)
+
+# Reparación (equivalente a "repair.sh" de BBTools o "seqkit pair"):
+#   1) en R1 nos quedamos solo con las lecturas /1 y en R2 solo con las /2
+#   2) quitamos lecturas repetidas
+#   3) conservamos los fragmentos presentes en ambos ficheros, en el MISMO orden
+reparar_pares <- function(r1, r2, salida1, salida2) {
+  fq1 <- readFastq(r1)
+  fq2 <- readFastq(r2)
+  fq1 <- fq1[grepl("/1$", as.character(id(fq1)))]
+  fq2 <- fq2[grepl("/2$", as.character(id(fq2)))]
+  base1 <- sub("/1$", "", as.character(id(fq1)))
+  base2 <- sub("/2$", "", as.character(id(fq2)))
+  fq1 <- fq1[!duplicated(base1)]; base1 <- base1[!duplicated(base1)]
+  fq2 <- fq2[!duplicated(base2)]; base2 <- base2[!duplicated(base2)]
+  comunes <- base1[base1 %in% base2]
+  fq1 <- fq1[match(comunes, base1)]
+  fq2 <- fq2[match(comunes, base2)]
+  stopifnot(identical(sub("/1$", "", as.character(id(fq1))),
+                      sub("/2$", "", as.character(id(fq2)))))
+  unlink(c(salida1, salida2))                 # por si ya existían
+  writeFastq(fq1, salida1, compress = TRUE)
+  writeFastq(fq2, salida2, compress = TRUE)
+  length(comunes)
+}
+
+dir_rep <- file.path(dir_res, "fastq_reparados")
+dir.create(dir_rep, showWarnings = FALSE)
+muestras$R1_rep <- file.path(dir_rep, paste0(muestras$Sample, "_R1.fastq.gz"))
+muestras$R2_rep <- file.path(dir_rep, paste0(muestras$Sample, "_R2.fastq.gz"))
+
+muestras$Pares_reparados <- sapply(seq_len(nrow(muestras)), function(i)
+  reparar_pares(muestras$R1[i], muestras$R2[i], muestras$R1_rep[i], muestras$R2_rep[i]))
+
+# Comprobación: después de reparar, R1 y R2 deben estar 100% en orden
+pares_rep <- do.call(rbind, lapply(seq_len(nrow(muestras)), function(i)
+  comprobar_pares(muestras$R1_rep[i], muestras$R2_rep[i], muestras$Sample[i])))
+print(pares_rep, row.names = FALSE)
+write.csv2(pares_rep, file.path(dir_res, "01c_pares_tras_reparar.csv"), row.names = FALSE)
+
+
+# ------------------------------------------------------------------------------
+# 4. ALINEAMIENTO AL TRANSCRIPTOMA DE REFERENCIA (Rsubread)
+# ------------------------------------------------------------------------------
+# La referencia (Referencia.fasta) contiene las secuencias de los 706 transcritos
+# de los 37 genes del estudio. Primero se construye un índice (una sola vez) y
+# después se alinea cada pareja R1/R2.
+
+dir_indice <- file.path(dir_res, "indice")
+dir_bam    <- file.path(dir_res, "bam")
+dir.create(dir_indice, showWarnings = FALSE)
+dir.create(dir_bam, showWarnings = FALSE)
+indice <- file.path(dir_indice, "referencia")
+
+buildindex(basename = indice, reference = file.path(dir_datos, "Referencia.fasta"))
+
+muestras$BAM <- file.path(dir_bam, paste0(muestras$Sample, ".bam"))
+
+alineamiento <- align(
+  index          = indice,
+  readfile1      = muestras$R1_rep,   # FASTQ reparados (apartado 3b)
+  readfile2      = muestras$R2_rep,
+  output_file    = muestras$BAM,
+  type           = "rna",   # lecturas de RNA-seq
+  unique         = FALSE,   # conserva las lecturas multimapeo...
+  nBestLocations = 1,       # ...pero solo con UNA posición (no se cuentan dos veces)
+  nthreads       = 2
+)
+
+# Resumen del alineamiento por muestra
+alin <- as.data.frame(t(alineamiento))
+alin$Muestra <- muestras$Sample
+alin$Pct_alineados <- round(100 * alin$Mapped_fragments / alin$Total_fragments, 2)
+alin$Pct_unicos    <- round(100 * alin$Uniquely_mapped_fragments / alin$Total_fragments, 2)
+alin$Pct_multimapeo <- round(100 * alin$Multi_mapping_fragments / alin$Total_fragments, 2)
+alin$Pct_pares_correctos <- round(100 * alin$Properly_paired_fragments / alin$Total_fragments, 2)
+tabla_alin <- alin[, c("Muestra", "Total_fragments", "Mapped_fragments", "Pct_alineados",
+                       "Pct_unicos", "Pct_multimapeo", "Pct_pares_correctos")]
+print(tabla_alin, row.names = FALSE)
+write.csv2(tabla_alin, file.path(dir_res, "02_alineamiento.csv"), row.names = FALSE)
+
+# Gráfico: proporción de fragmentos únicos, multimapeo y no alineados
+alin_largo <- data.frame(
+  Muestra = rep(alin$Muestra, 3),
+  Tipo = factor(rep(c("Alineamiento único", "Multimapeo (varias isoformas)", "No alineado"),
+                    each = nrow(alin)),
+                levels = c("No alineado", "Multimapeo (varias isoformas)", "Alineamiento único")),
+  Pct = c(alin$Pct_unicos, alin$Pct_multimapeo,
+          round(100 * alin$Unmapped_fragments / alin$Total_fragments, 2))
+)
+p_alin <- ggplot(alin_largo, aes(Muestra, Pct, fill = Tipo)) +
+  geom_col(width = 0.7, colour = "white", linewidth = 0.4) +
+  scale_fill_manual(values = c("Alineamiento único" = "#00B894",
+                               "Multimapeo (varias isoformas)" = "#F2A600",
+                               "No alineado" = "grey70")) +
+  labs(x = NULL, y = "% de fragmentos", fill = NULL, title = "Resultado del alineamiento (Rsubread)") +
+  theme_bw() + theme(axis.text.x = element_text(angle = 30, hjust = 1), legend.position = "bottom")
+print(p_alin)
+ggsave(file.path(dir_fig, "02_alineamiento.png"), p_alin, width = 7, height = 4.5, dpi = 300)
