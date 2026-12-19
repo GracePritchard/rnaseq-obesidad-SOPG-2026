@@ -1,0 +1,12 @@
+Gen	Abraham	Homer	Marge	Patty	Selma	log2FC(edgeR/DESeq2)	pvalue(edgeR/DESeq2)	DE_edgeR	DE_DESeq2
+MC4R	8	8	56	56	56	-2.78 / -2.79	1.48e-07 / 4e-07	Infraexpresado	Infraexpresado
+SIM1	32	32	56	56	56	-0.9 / -0.89	8.57e-06 / 2.71e-05	No DE	No DE
+UBR2	32	32	56	56	56	-1.41 / -1.4	1.29e-05 / 4.15e-11	Infraexpresado	Infraexpresado
+SH2B1	56	56	32	32	32	1.03 / 1.04	2.55e-05 / 2.03e-07	Sobreexpresado	Sobreexpresado
+PCSK1	56	56	32	32	32	0.8 / 0.82	3.7e-05 / 4.47e-05	No DE	No DE
+POMC	56	56	32	32	32	0.98 / 0.99	6.55e-05 / 7.42e-07	No DE	No DE
+FTO	32	32	56	56	56	-1.5 / -1.48	0.000562 / 2.47e-12	Infraexpresado	Infraexpresado
+LEPR	56	56	16	8	16	2.58 / 2.62	0.00142 / 2.47e-06	Sobreexpresado	Sobreexpresado
+PHIP	32	32	32	32	32	-0.47 / -0.44	0.0132 / 0.196	No DE	No DE
+ADCY3	32	32	32	32	32	0.3 / 0.31	0.019 / 0.323	No DE	No DE
+ANO4	32	32	32	32	32	0.21 / 0.23	0.0293 / 0.455	No DE	No DE
