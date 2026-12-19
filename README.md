@@ -73,9 +73,7 @@ TallerGrupal_Ficheros/
 ├── Transcrito_a_Gen.tsv    # relación transcrito-gen (sin cabecera)
 └── Design.csv              # Sample, Condition, Edad, Sexo
 ```
- 
-No hace falta preparar nada más: el índice de Salmon se genera durante la ejecución.
- 
+  
 > [!NOTE]
 > Los FASTQ originales contienen en el fichero R1 copias de lecturas del mate 2 (y en el R2, del mate 1), que desemparejan los ficheros. El script `1_QC.sh` las elimina antes del filtrado y comprueba que R1 y R2 quedan emparejados.
  
@@ -84,7 +82,7 @@ No hace falta preparar nada más: el índice de Salmon se genera durante la ejec
 Todo el pipeline se ejecuta con el script principal `0_RNAseq.sh`, indicando la carpeta de datos, la carpeta de salida y los dos grupos a comparar (el segundo es el grupo de referencia):
  
 ```bash
-bash scripts/0_RNAseq.sh "ruta/a/TallerGrupal_Ficheros" resultados "Sobrepeso/Obeso1" "Sobrepeso/Obeso2"
+bash scripts/0_RNAseq.sh "ruta/a/TallerGrupal_Ficheros" output "Sobrepeso/Obeso1" "Sobrepeso/Obeso2"
 ```
  
 Las muestras de la comparativa se toman de `Design.csv` según los grupos indicados. Si la ruta tiene espacios, debe ir entre comillas.
@@ -100,7 +98,7 @@ El script ejecuta en orden:
 ## Resultados
  
 ```
-resultados/
+output/
 ├── muestras.txt                      # muestras de la comparativa
 ├── 1_QC/
 │   ├── Raw/ y Filtered/              # informes de FastQC antes y después del filtrado
