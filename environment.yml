@@ -1,0 +1,29 @@
+#---------------------------------------------------------------------------
+# Entorno conda para ejecutar scripts/0_RNAseq.sh
+# Creación: conda env create -f environment.yml
+# Uso: conda activate mubio03-rnaseq_Grupo22
+#---------------------------------------------------------------------------
+name: mubio03-rnaseq_Grupo22
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # 1. Control de calidad y filtrado:
+  - fastqc=0.13.0
+  - fastp=1.4.0
+  - multiqc=1.35
+  # 2. Pseudoalineamiento y cuantificación:
+  - salmon=2.13.0
+  # 3. Expresión diferencial, enriquecimiento y figuras (R):
+  - r-base=4.5.3
+  # 3.1 Importación de la cuantificación de Salmon:
+  - bioconductor-tximport=1.38.2
+  - r-jsonlite=2.0.0  # tximport lo necesita para leer los metadatos de Salmon
+  # 3.2 Expresión diferencial (DGEListFromTximport necesita edgeR >= 4.10):
+  - bioconductor-edger=4.10.7
+  - bioconductor-deseq2=1.50.2  # comparativa con edgeR
+  # 3.3 Gráficos:
+  - r-ggplot2=4.0.5
+  - r-ggrepel=0.9.8
+  - r-pheatmap=1.0.13
