@@ -31,7 +31,7 @@ dds <- suppressMessages(DESeq(dds, quiet=TRUE))
 res <- results(dds, contrast = c("Condition", grupoA, grupoB))
 res_ordenado <- res[order(res$padj), ]
 
-# Resultados para 4_Comparativa.R (mismas columnas gene y DE que en edgeR)
+# Resultados para 5_Comparativa.R (mismas columnas gene y DE que en edgeR)
 dir_res <- file.path(dir, "3_ExpresionDiferencial")
 dir.create(dir_res, showWarnings = FALSE)
 tabla <- as.data.frame(res_ordenado)
