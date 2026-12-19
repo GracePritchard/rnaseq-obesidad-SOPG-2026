@@ -117,9 +117,10 @@ output/
     ├── Tabla.txt                     # genes con p < 0,05
     └── Comparativa_edgeR_DESeq2.png  # tabla comparativa como imagen
 ```
- 
-Se consideran diferencialmente expresados los genes con p < 0,05 (sin corregir, por el reducido tamaño muestral) y |log2FC| ≥ 1.
+En el repositorio se incluyen solo los resultados finales de la comparativa Obeso1 vs Obeso2: el informe de MultiQC y la carpeta [`output/3_ExpresionDiferencial/`](output/3_ExpresionDiferencial/). El resto se genera al ejecutar el pipeline.
 
+> [!NOTE]
+> Se consideran diferencialmente expresados los genes con p < 0,05 (sin corregir, por el reducido tamaño muestral) y |log2FC| ≥ 1.
 
 
 ## Autores
