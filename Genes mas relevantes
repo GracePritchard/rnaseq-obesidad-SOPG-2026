@@ -1,0 +1,227 @@
+Nivel 1 – Causa directa de obesidad (obesidad monogénica)
+Son genes en los que una mutación, por sí sola, basta para causar obesidad grave, normalmente desde la infancia. Casi todos forman parte de la vía leptina–melanocortina, el circuito del hipotálamo que regula el hambre y la saciedad.
+LEP – leptina
+
+Qué es: hormona que fabrican las células de grasa (adipocitos) en proporción a la grasa acumulada. Viaja por la sangre hasta el hipotálamo (núcleo arcuato) y le informa de cuánta energía hay almacenada.
+Función: con niveles altos de leptina, el cerebro reduce el hambre y permite procesos costosos como la reproducción. Con niveles bajos, interpreta "ayuno": aumenta el hambre y ahorra energía. También interviene en la fertilidad y en el sistema inmunitario.
+Relación con la obesidad: el déficit congénito de leptina (herencia recesiva) produce un hambre insaciable y obesidad muy grave desde los primeros meses de vida, además de falta de desarrollo puberal (Montague et al., 1997). Es una de las pocas obesidades genéticas con tratamiento específico: la leptina recombinante (metreleptina). La mayoría de las personas obesas, en cambio, tiene la leptina alta pero no responde a ella ("resistencia a la leptina").
+
+LEPR – receptor de leptina
+
+Qué es: el receptor al que se une la leptina. Su forma larga (Ob-Rb) es la que transmite la señal, mediante la vía JAK2–STAT3. Abunda en las neuronas POMC y AgRP del núcleo arcuato.
+Función: "lee" la señal de la leptina y activa las neuronas que reducen el hambre (POMC) mientras frena las que lo aumentan (AgRP).
+Relación con la obesidad: las mutaciones en las dos copias (herencia recesiva) causan obesidad grave precoz, hiperfagia y alteraciones hormonales como el hipogonadismo (Clément et al., 1998). Tener una sola copia alterada no aumenta el IMC (Akbari et al., 2021), lo que confirma la herencia recesiva. La setmelanotida está aprobada para estos pacientes.
+En los datos del estudio: DEG. Es mucho más alto en Obeso1 (56 fragmentos frente a 8–16 en Obeso2; log2FC +2,61) y es uno de los dos hallazgos más sólidos.
+
+POMC – proopiomelanocortina
+
+Qué es: una proteína precursora que, al cortarse, da varias hormonas: α-MSH (que activa MC4R y produce saciedad), ACTH (que estimula las glándulas suprarrenales) y β-endorfina. Se fabrica en neuronas del núcleo arcuato y en la hipófisis.
+Función: es la "señal de saciedad" que producen las neuronas POMC cuando la leptina las activa.
+Relación con la obesidad: su déficit (recesivo) causa obesidad precoz, insuficiencia suprarrenal (por falta de ACTH) y pelo pelirrojo (por falta de α-MSH en la piel) (Krude et al., 1998). Tiene tratamiento con setmelanotida.
+En los datos del estudio: más alto en Obeso1 (56 frente a 32; log2FC +0,83). Es significativo, pero no llega al umbral de |log2FC| > 1.
+
+PCSK1 – prohormona convertasa 1/3
+
+Qué es: una enzima (proteasa) que corta proteínas precursoras para activarlas. Corta POMC para dar α-MSH, la proinsulina para dar insulina y el proglucagón para dar GLP-1.
+Función: imprescindible para que muchas hormonas del cerebro y del intestino sean activas.
+Relación con la obesidad: su déficit (recesivo) causa obesidad, diarrea grave en los primeros meses de vida y alteraciones hormonales (Jackson et al., 1997). Tener una sola copia alterada ya aumenta el IMC (+1,8 kg/m²) y duplica la probabilidad de obesidad (Akbari et al., 2021). Setmelanotida aprobada.
+En los datos del estudio: más alto en Obeso1 (56 frente a 32; log2FC +0,81), significativo pero por debajo del umbral.
+
+MC4R – receptor de melanocortinas tipo 4
+
+Qué es: un receptor de membrana (GPCR) que funciona a través de la proteína Gs y el cAMP. Está sobre todo en el núcleo paraventricular (PVN) del hipotálamo.
+Función: es el "interruptor final" de la saciedad. La α-MSH lo activa (menos hambre, más gasto energético) y AgRP lo bloquea (más hambre). Integra las dos señales.
+Relación con la obesidad: es la causa monogénica más frecuente de obesidad. En un estudio, el 5,8 % de 500 niños con obesidad grave tenía mutaciones en MC4R (Farooqi et al., 2003). Basta una copia alterada (herencia codominante), con penetrancia variable. Cursa con hambre excesiva, mayor masa magra, mayor estatura e insulina alta. Fue también el gen con la señal más fuerte en el estudio de 645.000 exomas (Akbari et al., 2021).
+En los datos del estudio: DEG. Es muy bajo en Obeso1 (8 fragmentos frente a 56 en Obeso2; log2FC −2,81) y es el otro hallazgo sólido.
+
+MRAP2 – proteína accesoria del receptor de melanocortinas 2
+
+Qué es: una proteína pequeña que acompaña a MC4R en la membrana de las neuronas del hipotálamo.
+Función: potencia la señal de MC4R. También regula otros receptores relacionados con el apetito.
+Relación con la obesidad: los ratones sin Mrap2 son obesos, y se han encontrado variantes raras en personas con obesidad grave (Asai et al., 2013). La pérdida de función causa obesidad.
+
+SIM1 – single-minded homolog 1
+
+Qué es: un factor de transcripción (familia bHLH-PAS), es decir, una proteína que controla qué genes se encienden en una célula.
+Función: imprescindible para que se forme el núcleo paraventricular durante el desarrollo, y para que sus neuronas (las que tienen MC4R) funcionen en el adulto.
+Relación con la obesidad: perder una copia del gen (haploinsuficiencia), por una translocación o por variantes raras, causa obesidad con hambre excesiva (Holder et al., 2000). Actúa por debajo de MC4R en la vía.
+En los datos del estudio: más alto en Obeso2 (56 frente a 32; log2FC −0,82), significativo pero por debajo del umbral.
+
+SH2B1 – proteína adaptadora SH2B1
+
+Qué es: una proteína adaptadora sin actividad enzimática propia, que se une a la cinasa JAK2.
+Función: amplifica la señal que se activa cuando la leptina se une a LEPR, y también la de la insulina. Es como un "potenciador" del receptor.
+Relación con la obesidad: las deleciones de la región 16p11.2 que incluyen SH2B1 y las mutaciones puntuales causan obesidad, hiperfagia y resistencia a la insulina, a veces con alteraciones de conducta (Bochukova et al., 2010; Doche et al., 2012).
+En los datos del estudio: más alto en Obeso1 (56 frente a 32; log2FC +0,86), significativo pero por debajo del umbral.
+
+NTRK2 – receptor TrkB
+
+Qué es: un receptor de membrana con actividad tirosina cinasa. Es el receptor del BDNF.
+Función: en el hipotálamo forma parte de la señal de saciedad que va por debajo de MC4R. También es clave en el desarrollo neuronal y la memoria.
+Relación con la obesidad: se describió un niño con una mutación nueva (Y722C) que tenía obesidad con hambre excesiva y retraso del desarrollo (Yeo et al., 2004). La pérdida de función causa obesidad.
+
+BDNF – factor neurotrófico derivado del cerebro
+
+Qué es: un factor de crecimiento de las neuronas que actúa sobre el receptor TrkB (NTRK2).
+Función: favorece la supervivencia y la plasticidad de las neuronas. En el hipotálamo contribuye a la saciedad, por debajo de MC4R.
+Relación con la obesidad: perder una copia del gen (por ejemplo, en algunas deleciones del síndrome WAGR) produce hambre excesiva y obesidad (Han et al., 2008). Además, es uno de los loci que aparecen en los estudios GWAS del IMC.
+
+ADCY3 – adenilato ciclasa 3
+
+Qué es: una enzima que produce cAMP (un "segundo mensajero" dentro de la célula). Se localiza en el cilio primario, una pequeña antena que tienen las neuronas del PVN.
+Función: cuando MC4R se activa, ADCY3 genera el cAMP que transmite la señal dentro de la neurona. También participa en el olfato.
+Relación con la obesidad: las mutaciones en las dos copias causan obesidad grave y pérdida del olfato (anosmia) (Saeed et al., 2018). En la población de Groenlandia, una variante frecuente de pérdida de función aumenta el riesgo de obesidad y de diabetes tipo 2 (Grarup et al., 2018). Es un ejemplo de la conexión entre cilios y obesidad.
+
+KSR2 – kinase suppressor of Ras 2
+
+Qué es: una proteína "andamio" que organiza las piezas de la vía de señalización Raf–MEK–ERK y también interactúa con AMPK, el sensor de energía de la célula.
+Función: regula cómo las células usan la energía, en concreto la oxidación de grasas y glucosa, en el cerebro y en tejidos periféricos.
+Relación con la obesidad: se encontraron variantes raras en personas con obesidad grave precoz, asociadas a hambre excesiva, metabolismo basal bajo y resistencia a la insulina (Pearce et al., 2013).
+
+
+
+Nivel 2 – Relación sólida en estudios de población (GWAS y exomas)
+Aquí ninguna mutación causa obesidad por sí sola. En estudios con cientos de miles de personas, sus variantes desplazan el peso de forma clara y repetida. Muchos genes de este grupo proceden del estudio de 645.000 exomas de Akbari et al. (2021).
+
+FTO – dioxigenasa asociada a la masa grasa y la obesidad
+
+Qué es: una enzima que elimina marcas químicas (metilaciones m6A) del ARN, lo que regula la estabilidad y la traducción de otros ARN. Está en todo el cuerpo y es muy abundante en el hipotálamo.
+Función: interviene en la detección de nutrientes y en la regulación del apetito y el gasto energético.
+Relación con la obesidad: fue el primer gen asociado al IMC en estudios GWAS (Frayling et al., 2007): las personas con dos copias de la variante de riesgo pesan unos 3 kg más de media. En ratones, tener más Fto produce más ingesta y más grasa, de forma proporcional a la dosis (Church et al., 2010). En humanos, la variante de riesgo (rs1421085) actúa sobre todo encendiendo dos genes vecinos, IRX3 e IRX5, que hacen que los adipocitos quemen menos energía (Claussnitzer et al., 2015).
+En vuestros datos: más alto en Obeso2 (56 frente a 32). Supera el umbral (log2FC −1,47) solo por la corrección de longitud de tximport; en conteos brutos el cambio es de 1,75 veces. Es una tendencia, no un hallazgo sólido.
+
+TMEM18 – proteína transmembrana 18
+
+Qué es: una proteína de la membrana del núcleo celular que actúa como represora de la transcripción. Se expresa en el hipotálamo.
+Relación con la obesidad: es uno de los loci GWAS del IMC con más efecto, sobre todo en niños (Willer et al., 2009). Su mecanismo exacto todavía no está claro.
+
+GPR75 – receptor acoplado a proteína G 75
+
+Qué es: un receptor de membrana "huérfano" (no se conoce bien su ligando natural; se ha propuesto el 20-HETE). Está en el cerebro, incluido el hipotálamo.
+Relación con la obesidad: es el gen protector. Las personas con una copia inactiva (unas 4 de cada 10.000) tienen 1,8 kg/m² menos de IMC y un 54 % menos de probabilidad de ser obesas, y los ratones sin Gpr75 resisten la dieta grasa (Akbari et al., 2021). Es una posible diana para fármacos antiobesidad.
+
+UBR2 – ubiquitina ligasa E3 UBR2
+
+Qué es: una enzima que marca proteínas con ubiquitina para que el proteasoma las destruya (vía "N-end rule": reconoce proteínas según su primer aminoácido). Abunda en el músculo esquelético y en el testículo.
+Función: controla la degradación de proteínas. En el músculo, si aumenta (por ejemplo, en el cáncer), degrada la miosina y causa pérdida de masa muscular (Gao et al., 2022). Los ratones sin Ubr2 tienen problemas de fertilidad.
+Relación con la obesidad: las copias inactivas aumentan el IMC (+1,8 kg/m²) y duplican la probabilidad de obesidad (Akbari et al., 2021). No se conoce el mecanismo.
+En vuestros datos: más alto en Obeso2 (56 frente a 32; log2FC −1,42 por la corrección de longitud; 1,75 veces en bruto). Va en dirección contraria a lo esperado, porque lo que predispone a la obesidad es tener menos UBR2 funcional.
+
+ANO4 – anoctamina 4 (TMEM16D)
+
+Qué es: un miembro de la familia de canales de cloruro y "escramblasas" de lípidos (mueven fosfolípidos de un lado a otro de la membrana) que se activan con calcio. Se expresa en el cerebro.
+Relación con la obesidad: las copias inactivas aumentan el IMC (+1,6 kg/m²) y duplican la probabilidad de obesidad (Akbari et al., 2021). Su papel en el peso no se conoce.
+
+CALCR – receptor de calcitonina
+
+Qué es: un receptor de membrana (GPCR). Combinado con las proteínas RAMP forma el receptor de amilina, una hormona que el páncreas libera junto con la insulina y que produce saciedad.
+Función: en el tronco del encéfalo y el hipotálamo contribuye a terminar las comidas.
+Relación con la obesidad: las variantes que lo inactivan se asocian a mayor IMC (Akbari et al., 2021). Hay análogos de la amilina en desarrollo como fármacos antiobesidad (cagrilintida).
+
+GIPR – receptor del GIP
+
+Qué es: el receptor de la incretina GIP, una hormona intestinal que se libera al comer. Está en las células β del páncreas, en los adipocitos y en el cerebro.
+Función: potencia la secreción de insulina tras las comidas y favorece el almacenamiento de grasa.
+Relación con la obesidad: las variantes que lo inactivan se asocian a menor IMC (Turcot et al., 2018; Akbari et al., 2021), así que es otro gen protector. Paradójicamente, el fármaco tirzepatida activa GIPR (junto con el receptor de GLP-1) y produce una gran pérdida de peso, por lo que su papel es complejo.
+
+GPR151 – receptor acoplado a proteína G 151
+
+Qué es: un receptor huérfano que se expresa casi solo en la habénula, una zona del cerebro relacionada con la recompensa y la aversión.
+Relación con la obesidad: las variantes que lo inactivan se asocian a menor IMC, con un efecto protector pequeño (Akbari et al., 2021).
+
+CREBRF – factor regulador de CREB3
+
+Qué es: una proteína que regula la respuesta celular al estrés nutricional.
+Función: favorece que el adipocito almacene grasa cuando hay poca energía disponible.
+Relación con la obesidad: una variante (p.Arg457Gln) muy frecuente en la población de Samoa aumenta el IMC unos 1,4 kg/m² por copia pero, curiosamente, reduce el riesgo de diabetes (Minster et al., 2016). Se interpreta como una variante "ahorradora" seleccionada en poblaciones del Pacífico.
+
+PHIP – proteína que interacciona con el dominio PH
+
+Qué es: una proteína que se une a la cromatina y a IRS1 (de la vía de la insulina) y regula la transcripción de genes.
+Relación con la obesidad: en niños con obesidad grave se encontraron variantes raras que reducen la expresión de POMC (Marenne et al., 2020). Su déficit causa el síndrome de Chung-Jansen (retraso del desarrollo con obesidad).
+
+CADM2 – molécula de adhesión celular 2 (SynCAM2)
+
+Qué es: una proteína que mantiene unidas las neuronas en las sinapsis.
+Relación con la obesidad: locus GWAS del IMC replicado (Speliotes et al., 2010). Los estudios en ratón apoyan que influye en el peso y el gasto energético. También se asocia a rasgos de conducta como la impulsividad.
+
+
+
+Nivel 3 – Relación indirecta o de efecto pequeño
+La relación con el peso es más débil, el efecto es pequeño o el mecanismo se desconoce. Muchos genes de este grupo tienen funciones principales que nada tienen que ver con el metabolismo.
+
+AGRP – péptido relacionado con agouti
+
+Qué es: un neuropéptido que fabrican las neuronas "del hambre" del núcleo arcuato (junto con el NPY).
+Función: bloquea MC4R e impide la saciedad. Es la señal opuesta a la α-MSH. Si se eliminan las neuronas AgRP en un ratón adulto, el animal deja de comer.
+Relación con la obesidad: fisiológicamente es central, y su exceso causa obesidad en ratones. Sin embargo, no se han descrito obesidades monogénicas humanas por AGRP. Está en este nivel por falta de evidencia genética humana, no por falta de importancia biológica.
+
+CNR1 – receptor cannabinoide CB1
+
+Qué es: el receptor de los endocannabinoides (y del THC del cannabis). Está en el cerebro, el tejido adiposo y el hígado.
+Función: aumenta el apetito (sobre todo por alimentos apetecibles) y favorece el almacenamiento de grasa.
+Relación con la obesidad: el fármaco rimonabant, que lo bloqueaba, reducía el peso, pero se retiró por efectos adversos psiquiátricos. La evidencia genética humana es débil.
+
+PPARG – receptor activado por proliferadores de peroxisomas gamma
+
+Qué es: un receptor nuclear (factor de transcripción activado por lípidos). Es el regulador maestro de la formación de adipocitos.
+Función: controla la diferenciación del tejido adiposo y la sensibilidad a la insulina.
+Relación con la obesidad: indirecta. Sus mutaciones causan lipodistrofia (falta de grasa) con resistencia a la insulina, no obesidad. La variante Pro12Ala se asocia sobre todo a menor riesgo de diabetes tipo 2. Los fármacos que lo activan (pioglitazona) aumentan el peso.
+
+NRP1 y NRP2 – neuropilinas 1 y 2
+
+Qué son: correceptores de las semaforinas 3 (SEMA3), moléculas que guían el crecimiento de los axones.
+Función: durante el desarrollo, dirigen las proyecciones de las neuronas POMC hacia sus dianas. Es decir, ayudan a "cablear" el circuito de la saciedad.
+Relación con la obesidad: en 573 personas con obesidad grave se encontraron variantes raras en este sistema, y eliminar Nrp2 en las neuronas POMC de ratón aumenta el peso (van der Klaauw et al., 2019).
+
+CADM1 – molécula de adhesión celular 1 (SynCAM1)
+
+Qué es: igual que CADM2, una proteína de adhesión sináptica.
+Relación con la obesidad: locus GWAS del IMC. Los estudios en ratón sugieren que su presencia en las neuronas influye en el peso.
+
+KIAA1109 (BLTP1)
+
+Qué es: una proteína grande que transporta lípidos entre membranas (tipo "puente").
+Función: mantiene el tráfico de membranas en las células. Su déficit en las dos copias causa un síndrome grave del neurodesarrollo.
+Relación con la obesidad: las variantes inactivas se asocian a algo más de IMC (+0,7 kg/m²; Akbari et al., 2021). No se conoce el mecanismo.
+
+ROBO1 – receptor Roundabout 1
+
+Qué es: el receptor de las proteínas SLIT, otro sistema de guía de axones.
+Función: controla que los axones crucen (o no) la línea media del cerebro durante el desarrollo.
+Relación con la obesidad: las variantes inactivas se asocian a mayor IMC (+1,3 kg/m²; Akbari et al., 2021). Se especula que afecta al cableado del hipotálamo, como las neuropilinas.
+
+PDE3B – fosfodiesterasa 3B
+
+Qué es: una enzima que degrada el cAMP, sobre todo en los adipocitos.
+Función: cuando la insulina la activa, baja el cAMP y se frena la lipólisis (la liberación de grasa del adipocito). Por eso la insulina favorece el almacenamiento de grasa.
+Relación con la obesidad: las variantes inactivas se asocian a algo más de IMC (+0,7 kg/m²) y a cambios en la distribución de la grasa (Akbari et al., 2021).
+
+SPARC – osteonectina
+
+Qué es: una glicoproteína de la matriz extracelular, abundante en el hueso y en el tejido adiposo.
+Función: regula la estructura del tejido y la formación de colágeno. En el tejido adiposo se relaciona con su remodelación y fibrosis.
+Relación con la obesidad: efecto genético pequeño (+0,3 kg/m²; Akbari et al., 2021). Sus niveles suelen estar elevados en el tejido adiposo de personas obesas.
+
+ANKRD27 (VARP)
+
+Qué es: un activador de las proteínas Rab32 y Rab38, que dirigen el transporte de vesículas dentro de la célula.
+Función: tráfico de membranas, por ejemplo para llevar enzimas a los melanosomas (los orgánulos del pigmento).
+Relación con la obesidad: efecto muy pequeño (+0,2 kg/m²; Akbari et al., 2021).
+
+DPP9 – dipeptidil peptidasa 9
+
+Qué es: una proteasa citosólica de la misma familia que DPP4 (la diana de los antidiabéticos "gliptinas").
+Función: regula el inflamasoma, un complejo que activa la inflamación. Por eso su función principal es inmunitaria.
+Relación con la obesidad: efecto pequeño, con algo menos de IMC (−0,3 kg/m²; Akbari et al., 2021).
+
+UHMK1 (KIS)
+
+Qué es: una cinasa (enzima que fosforila proteínas) que interviene en el procesamiento del ARN (splicing) y en el ciclo celular, sobre todo en neuronas.
+Relación con la obesidad: efecto pequeño, con algo menos de IMC (−0,3 kg/m²; Akbari et al., 2021).
+
+KIAA0586 (TALPID3)
+
+Qué es: una proteína del centrosoma necesaria para formar los cilios.
+Función: sin ella no se forman bien los cilios primarios. Su déficit causa el síndrome de Joubert, una "ciliopatía".
+Relación con la obesidad: efecto pequeño en exomas (Akbari et al., 2021). Es una conexión interesante, porque MC4R y ADCY3 funcionan en el cilio, y otras ciliopatías (como el síndrome de Bardet-Biedl) cursan con obesidad.

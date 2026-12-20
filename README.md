@@ -122,6 +122,27 @@ En el repositorio se incluyen solo los resultados finales de la comparativa Obes
 > [!NOTE]
 > Se consideran diferencialmente expresados los genes con p < 0,05 (sin corregir, por el reducido tamaño muestral) y |log2FC| ≥ 1.
 
+## Lista de genes
+
+El análisis se centra en un panel de 37 genes relacionados con la obesidad. Según la solidez de su relación con el peso corporal,
+se agrupan en tres niveles (información en el fichero "Genes mas relevantes"):
+
+- **Nivel 1 – Obesidad monogénica.** Una mutación basta para causar obesidad grave.
+  La mayoría forman la vía leptina–melanocortina, el circuito del hipotálamo
+  que regula el apetito y el gasto energético.
+  `LEP` `LEPR` `POMC` `PCSK1` `MC4R` `MRAP2` `SIM1` `SH2B1` `NTRK2` `BDNF` `ADCY3` `KSR2`
+- **Nivel 2 – Asociación poblacional robusta.** Variantes identificadas en estudios
+  GWAS y de secuenciación de exomas con efecto claro sobre el IMC.
+  `FTO` `TMEM18` `GPR75` `UBR2` `ANO4` `CALCR` `GIPR` `GPR151` `CREBRF` `PHIP` `CADM2`
+- **Nivel 3 – Relación indirecta o de efecto pequeño.**
+  `AGRP` `CNR1` `PPARG` `NRP1` `NRP2` `CADM1` `KIAA1109` `ROBO1` `PDE3B` `SPARC` `ANKRD27` `DPP9` `UHMK1` `KIAA0586`
+
+En la mayoría de estos genes, la pérdida de función favorece la obesidad; en
+`GPR75`, `GIPR` y `GPR151`, en cambio, es protectora.
+
+**Genes diferencialmente expresados (Obeso1 vs Obeso2):** `LEPR` y `SH2B1` más
+expresados en Obeso1; `MC4R`, `FTO` y `UBR2` más expresados en Obeso2.
+
 
 ## Autores
  
@@ -131,6 +152,7 @@ Este proyecto ha sido desarrollado de forma colaborativa para la asignatura *Sec
 - **Iria Roca Otero** - [iriaRoca-UNIR](https://github.com/iriaRoca-UNIR)
 - **Francisco de Borja Gómez Álvarez** - [franciscogomezalvarez2014-byte](https://github.com/franciscogomezalvarez2014-byte)
 - **Iván Serrano González**-[ivansgq](https://github.com/ivansgq)
+
 
 ## Licencia
 Este proyecto se distribuye bajo la licencia GNU General Public License v3.0 (GPL-3.0). Esto quiere decir que se puede utilizar, modificar y redistribuir libremente, siempre que las versiones derivadas se distribuyan también bajo esta misma licencia. El texto completo se puede consultar en el fichero [LICENSE](LICENSE).
