@@ -45,7 +45,13 @@ write.table(as.data.frame(ego), paste0(diroutput, "/Enriquecimiento_GO.txt"), se
 #------------------------------------------------------------------
 #------------------------------------------------------------------
 ## 2. Barplot de términos enriquecidos:
-grafico <- suppressWarnings(barplot(ego, showCategory=10))
-ggsave(paste0(diroutput, "/Enriquecimiento_GO.png"), grafico, width=9, height=6, dpi=400, bg="white")
+go <- head(as.data.frame(ego), 10)
+grafico <- ggplot(go, aes(x=Count, y=reorder(Description, -p.adjust), fill=p.adjust)) +
+  geom_col() +
+  scale_fill_gradient(low="#e06663", high="#327eba") +
+  scale_x_continuous(breaks=0:max(go$Count)) +
+  labs(x="Genes DE", y=NULL) +
+  theme_classic(base_size=16)
+ggsave(paste0(diroutput, "/Enriquecimiento_GO.png"), grafico, width=7.5, height=3.7, dpi=400, bg="white")
 #------------------------------------------------------------------
 #------------------------------------------------------------------
