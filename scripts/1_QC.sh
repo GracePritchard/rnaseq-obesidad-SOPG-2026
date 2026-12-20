@@ -26,14 +26,14 @@
       zcat "$DIRdata"/Fastqs/"$SAMPLE"_R"$LECTURA".fastq.gz | awk -v l="/$LECTURA" 'NR%4==1{ok=(substr($1, length($1)-1)==l)} ok' | gzip > Limpios/"$SAMPLE"_R"$LECTURA".fastq.gz
     done
     # Comprobamos que los nombres de R1 y R2 coinciden en el mismo orden:
-    if [ "$(zcat Limpios/"$SAMPLE"_R1.fastq.gz | awk 'NR%4==1{sub(/\/1$/, ""); print}' | md5sum)" != "$(zcat Limpios/"$SAMPLE"_R2.fastq.gz | awk 'NR%4==1{sub(/\/2$/, ""); print}' | md5sum)" ]; then
+    if ! diff -q <(zcat Limpios/"$SAMPLE"_R1.fastq.gz | awk 'NR%4==1{sub(/\/1$/, ""); print}') <(zcat Limpios/"$SAMPLE"_R2.fastq.gz | awk 'NR%4==1{sub(/\/2$/, ""); print}') > /dev/null; then
       echo "$SAMPLE: ERROR, R1 y R2 siguen desemparejados" >&2
       exit 1
     fi
   done
 #---------------------------------------------------------------------------
 # 3. Filtrado por calidad y longitud:
-  # Detección de adaptadores en lecturas pareadas, recorte por calidad en ventana deslizante (Q20, ventana de 4 pb) por ambos extremos y descarte de lecturas <50 pb:
+  # Detección de adaptadores en lecturas pareadas, recorte por calidad (Q20, ventana de 4 pb) por ambos extremos y descarte de lecturas <50 pb:
   for SAMPLE in $(cat "$MUESTRAS"); do
     fastp -i Limpios/"$SAMPLE"_R1.fastq.gz -I Limpios/"$SAMPLE"_R2.fastq.gz -o Trimmed/"$SAMPLE"_R1_filtered.fastq.gz -O Trimmed/"$SAMPLE"_R2_filtered.fastq.gz --detect_adapter_for_pe --cut_front --cut_tail --length_required 50 --thread 2 --json fastp/"$SAMPLE".json --html fastp/"$SAMPLE".html 2> fastp/"$SAMPLE".log
   done
