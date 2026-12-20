@@ -9,28 +9,28 @@ LEPR – receptor de leptina
 Qué es: el receptor al que se une la leptina. Su forma larga (Ob-Rb) es la que transmite la señal, mediante la vía JAK2–STAT3. Abunda en las neuronas POMC y AgRP del núcleo arcuato.
 Función: "lee" la señal de la leptina y activa las neuronas que reducen el hambre (POMC) mientras frena las que lo aumentan (AgRP).
 Relación con la obesidad: las mutaciones en las dos copias (herencia recesiva) causan obesidad grave precoz, hiperfagia y alteraciones hormonales como el hipogonadismo (Clément et al., 1998). Tener una sola copia alterada no aumenta el IMC (Akbari et al., 2021), lo que confirma la herencia recesiva. La setmelanotida está aprobada para estos pacientes.
-En vuestros datos: DEG. Es mucho más alto en Obeso1 (56 fragmentos frente a 8–16 en Obeso2; log2FC +2,61) y es uno de los dos hallazgos más sólidos.
+En los datos del estudio: DEG. Es mucho más alto en Obeso1 (56 fragmentos frente a 8–16 en Obeso2; log2FC +2,61) y es uno de los dos hallazgos más sólidos.
 
 POMC – proopiomelanocortina
 
 Qué es: una proteína precursora que, al cortarse, da varias hormonas: α-MSH (que activa MC4R y produce saciedad), ACTH (que estimula las glándulas suprarrenales) y β-endorfina. Se fabrica en neuronas del núcleo arcuato y en la hipófisis.
 Función: es la "señal de saciedad" que producen las neuronas POMC cuando la leptina las activa.
 Relación con la obesidad: su déficit (recesivo) causa obesidad precoz, insuficiencia suprarrenal (por falta de ACTH) y pelo pelirrojo (por falta de α-MSH en la piel) (Krude et al., 1998). Tiene tratamiento con setmelanotida.
-En vuestros datos: más alto en Obeso1 (56 frente a 32; log2FC +0,83). Es significativo, pero no llega al umbral de |log2FC| > 1.
+En los datos del estudio: más alto en Obeso1 (56 frente a 32; log2FC +0,83). Es significativo, pero no llega al umbral de |log2FC| > 1.
 
 PCSK1 – prohormona convertasa 1/3
 
 Qué es: una enzima (proteasa) que corta proteínas precursoras para activarlas. Corta POMC para dar α-MSH, la proinsulina para dar insulina y el proglucagón para dar GLP-1.
 Función: imprescindible para que muchas hormonas del cerebro y del intestino sean activas.
 Relación con la obesidad: su déficit (recesivo) causa obesidad, diarrea grave en los primeros meses de vida y alteraciones hormonales (Jackson et al., 1997). Tener una sola copia alterada ya aumenta el IMC (+1,8 kg/m²) y duplica la probabilidad de obesidad (Akbari et al., 2021). Setmelanotida aprobada.
-En vuestros datos: más alto en Obeso1 (56 frente a 32; log2FC +0,81), significativo pero por debajo del umbral.
+En los datos del estudio: más alto en Obeso1 (56 frente a 32; log2FC +0,81), significativo pero por debajo del umbral.
 
 MC4R – receptor de melanocortinas tipo 4
 
 Qué es: un receptor de membrana (GPCR) que funciona a través de la proteína Gs y el cAMP. Está sobre todo en el núcleo paraventricular (PVN) del hipotálamo.
 Función: es el "interruptor final" de la saciedad. La α-MSH lo activa (menos hambre, más gasto energético) y AgRP lo bloquea (más hambre). Integra las dos señales.
 Relación con la obesidad: es la causa monogénica más frecuente de obesidad. En un estudio, el 5,8 % de 500 niños con obesidad grave tenía mutaciones en MC4R (Farooqi et al., 2003). Basta una copia alterada (herencia codominante), con penetrancia variable. Cursa con hambre excesiva, mayor masa magra, mayor estatura e insulina alta. Fue también el gen con la señal más fuerte en el estudio de 645.000 exomas (Akbari et al., 2021).
-En vuestros datos: DEG. Es muy bajo en Obeso1 (8 fragmentos frente a 56 en Obeso2; log2FC −2,81) y es el otro hallazgo sólido.
+En los datos del estudio: DEG. Es muy bajo en Obeso1 (8 fragmentos frente a 56 en Obeso2; log2FC −2,81) y es el otro hallazgo sólido.
 
 MRAP2 – proteína accesoria del receptor de melanocortinas 2
 
@@ -43,14 +43,14 @@ SIM1 – single-minded homolog 1
 Qué es: un factor de transcripción (familia bHLH-PAS), es decir, una proteína que controla qué genes se encienden en una célula.
 Función: imprescindible para que se forme el núcleo paraventricular durante el desarrollo, y para que sus neuronas (las que tienen MC4R) funcionen en el adulto.
 Relación con la obesidad: perder una copia del gen (haploinsuficiencia), por una translocación o por variantes raras, causa obesidad con hambre excesiva (Holder et al., 2000). Actúa por debajo de MC4R en la vía.
-En vuestros datos: más alto en Obeso2 (56 frente a 32; log2FC −0,82), significativo pero por debajo del umbral.
+En los datos del estudio: más alto en Obeso2 (56 frente a 32; log2FC −0,82), significativo pero por debajo del umbral.
 
 SH2B1 – proteína adaptadora SH2B1
 
 Qué es: una proteína adaptadora sin actividad enzimática propia, que se une a la cinasa JAK2.
 Función: amplifica la señal que se activa cuando la leptina se une a LEPR, y también la de la insulina. Es como un "potenciador" del receptor.
 Relación con la obesidad: las deleciones de la región 16p11.2 que incluyen SH2B1 y las mutaciones puntuales causan obesidad, hiperfagia y resistencia a la insulina, a veces con alteraciones de conducta (Bochukova et al., 2010; Doche et al., 2012).
-En vuestros datos: más alto en Obeso1 (56 frente a 32; log2FC +0,86), significativo pero por debajo del umbral.
+En los datos del estudio: más alto en Obeso1 (56 frente a 32; log2FC +0,86), significativo pero por debajo del umbral.
 
 NTRK2 – receptor TrkB
 
