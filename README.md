@@ -28,7 +28,7 @@ El análisis sigue las etapas y herramientas recomendadas en la actividad. Las e
 ## Lista de genes
 
 El análisis se centra en un panel de 37 genes relacionados con la obesidad. Según la solidez de su relación con el peso corporal,
-se agrupan en tres niveles:
+se agrupan en tres niveles (información en el fichero "Genes mas relevantes"):
 
 - **Nivel 1 – Obesidad monogénica.** Una mutación basta para causar obesidad grave.
   La mayoría forman la vía leptina–melanocortina, el circuito del hipotálamo
@@ -46,7 +46,6 @@ En la mayoría de estos genes, la pérdida de función favorece la obesidad; en
 **Genes diferencialmente expresados (Obeso1 vs Obeso2):** `LEPR` y `SH2B1` más
 expresados en Obeso1; `MC4R`, `FTO` y `UBR2` más expresados en Obeso2.
 
-Esta información se recoge en el fichero: "Genes mas relevantes"
 
 ## Autores
  
