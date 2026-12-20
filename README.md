@@ -46,6 +46,8 @@ En la mayoría de estos genes, la pérdida de función favorece la obesidad; en
 **Genes diferencialmente expresados (Obeso1 vs Obeso2):** `LEPR` y `SH2B1` más
 expresados en Obeso1; `MC4R`, `FTO` y `UBR2` más expresados en Obeso2.
 
+Esta información se recoge en el fichero: "Genes mas relevantes"
+
 ## Autores
  
 Este proyecto ha sido desarrollado de forma colaborativa para la asignatura *Secuenciación y Ómicas de Próxima Generación* (Máster en Bioinformática, UNIR):
