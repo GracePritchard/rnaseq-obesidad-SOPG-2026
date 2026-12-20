@@ -53,7 +53,6 @@ dge <- dge[keep, , keep.lib.sizes=F]
 dge <- normLibSizes(dge)
 mm <- model.matrix(~grupo)
 fit <- glmQLFit(dge, mm)
-# edgeRUsersGuide.pdf (2.14 Differential expression above a fold-change threshold):
 qlf <- glmQLFTest(fit, coef=2)
 # Extraemos todos los genes:
 tt <- topTags(qlf, n=Inf)$table
@@ -74,56 +73,41 @@ write.table(tt, paste0(diroutput, "/edgeR_resultados.txt"), sep="\t", quote=F, r
 ## Orden de las muestras (grupoA primero), nombres cortos y colores:
 orden <- c(design$Sample[design$Condition==grupoA], design$Sample[design$Condition==grupoB])
 nombres <- gsub("Simpson|Bouvier", "", orden)
-nA <- length(which(design$Condition==grupoA))
 etqA <- gsub("Sobrepeso/", "", grupoA)
 etqB <- gsub("Sobrepeso/", "", grupoB)
 colores <- c("Sobreexpresado"="#d64a2a", "Infraexpresado"="#2a78d6", "No DE"="#9a9a9a")	# Mayor en grupoA / mayor en grupoB / no DE
-g1 <- "#1f7a5c"	# grupoA
-g2 <- "#7a4fb5"	# grupoB
 ## Tema común (texto grande porque las figuras se reducen en el póster):
 tema <- theme_classic(base_size=22) + theme(axis.text=element_text(size=18, colour="black"), legend.text=element_text(size=18), legend.title=element_blank(), plot.title=element_text(size=22, hjust=0), plot.title.position="plot")
+#---------------------------------
 # Volcano plot (p sin corregir; DE = p < alpha y |log2FC| >= lfc):
-tt$nlp <- -log10(tt$PValue)
-tt$DEf <- factor(tt$DE, levels=c("Sobreexpresado", "Infraexpresado", "No DE"))
-# Etiquetamos los genes DE y los que tienen p < alpha sin llegar a |log2FC| >= lfc:
-etiq <- tt[which(tt$PValue<alpha),]
-ndif <- length(which(tt$DE!="No DE"))
-xmax <- ceiling(max(abs(tt$logFC)))+0.6
-volcano <- ggplot(tt, aes(x=logFC, y=nlp)) +
-	geom_hline(yintercept=-log10(alpha), linetype="dashed", colour="grey40") +
-	geom_vline(xintercept=c(-lfc, lfc), linetype="dashed", colour="grey40") +
-	geom_point(aes(fill=DEf), shape=21, colour="white", size=5, stroke=0.8) +
-	geom_text_repel(data=etiq, aes(label=gene), fontface="italic", size=20/.pt, min.segment.length=0.3, box.padding=0.5, point.padding=0.3, force=2, seed=1) +
-	annotate("text", x=xmax-0.1, y=-log10(alpha)+0.08, label=paste0("p = ", gsub("\\.", ",", alpha)), hjust=1, vjust=0, size=18/.pt, colour="grey35") +
-	scale_fill_manual(values=colores, labels=c(paste("Mayor en", etqA), paste("Mayor en", etqB), "No DE"), drop=F) +
-	scale_x_continuous(limits=c(-xmax, xmax)) +
-	scale_y_continuous(limits=c(0, max(tt$nlp)*1.12), expand=c(0, 0)) +
-	labs(x=bquote(log[2]~"fold change ("*.(etqA)*" / "*.(etqB)*")"), y=expression(-log[10]~p), title=paste(ndif, "de", nrow(tt), "genes cambian entre los dos grupos")) +
-	tema + theme(legend.position=c(0.99, 0.99), legend.justification=c(1, 1), legend.key.size=unit(0.6, "cm"))
+tt$DE <- factor(tt$DE, levels=c("Sobreexpresado", "Infraexpresado", "No DE"))
+volcano <- ggplot(tt, aes(x=logFC, y=-log10(PValue))) +
+  geom_hline(yintercept=-log10(alpha), linetype="dashed", colour="grey40") +
+  geom_vline(xintercept=c(-lfc, lfc), linetype="dashed", colour="grey40") +
+  geom_point(aes(fill=DE), shape=21, colour="white", size=5) +
+  geom_text_repel(data=subset(tt, PValue<alpha), aes(label=gene), fontface="italic", size=20/.pt, box.padding=0.5, seed=1) +
+  scale_fill_manual(values=colores, labels=c(paste("Mayor en", etqA), paste("Mayor en", etqB), "No DE")) +
+  labs(x=bquote(log[2]~"fold change ("*.(etqA)*" / "*.(etqB)*")"), y=expression(-log[10]~p),
+       title=paste(sum(tt$DE!="No DE"), "de", nrow(tt), "genes cambian entre los dos grupos")) +
+  tema + theme(legend.position=c(0.99, 0.99), legend.justification=c(1, 1))
 ggsave(paste0(diroutput, "/edgeR_volcano.png"), volcano, width=7.4, height=5.6, dpi=400, bg="white")
-
+#---------------------------------
 # Heatmap: expresión relativa de los genes DE en cada muestra.
 genes_de <- tt$gene[tt$DE!="No DE"]
 expr_data <- cpm(dge)[genes_de, ]
 # Normalizamos con log2:
 expr_data <- log2(expr_data + 1)
-# Nombre corto de los grupos para la anotación (sin "Sobrepeso/"), con Obeso1 primero:
-grupo_corto <- factor(gsub("Sobrepeso/", "", grupo), levels=gsub("Sobrepeso/", "", levels(grupo)))
-anotacion <- data.frame(Grupo=grupo_corto, row.names=colnames(dge))
-# Colores de los grupos (distintos del rojo/azul del z-score):
-colores_hm <- colorRampPalette(c("blue", "white", "red"))(100)
-zmax <- max(abs(t(scale(t(expr_data)))))
-cortes <- seq(-zmax, zmax, length.out=101)
-# Nombres de los genes en cursiva:
-genes_cursiva <- lapply(rownames(expr_data), function(x) bquote(italic(.(x))))
-hm <- pheatmap(expr_data, scale="row", color=colores_hm, breaks=cortes, annotation_col=anotacion,
-               labels_row=as.expression(genes_cursiva), labels_col=gsub("Simpson|Bouvier", "", colnames(expr_data)), angle_col=45,
-               fontsize=30, border_color="white", main="Obeso 1 vs Obeso 2",
-               cellwidth=85, cellheight=55, legend_breaks=c(-1, 0, 1), silent=TRUE)
-png(paste0(diroutput, "/edgeR_heatmap.png"), width=13.5, height=8, units="in", res=250)
-grid::grid.newpage()
-grid::grid.draw(hm$gtable)
-dev.off()
+# z-score por gen y límite simétrico de la escala (blanco en 0):
+z <- t(scale(t(expr_data)))
+lim <- max(abs(z))
+pheatmap(z, color=colorRampPalette(c("blue", "white", "red"))(100), breaks=seq(-lim, lim, length.out=101),
+         annotation_col=data.frame(Grupo=factor(gsub("Sobrepeso/", "", grupo), levels=c(etqA, etqB)), row.names=colnames(z)),
+         annotation_colors=list(Grupo=setNames(c("#FF9289", "#00DAE0"), c(etqA, etqB))), annotation_names_col=FALSE,
+         labels_row=as.expression(lapply(rownames(z), function(x) bquote(italic(.(x))))), labels_col=nombres[match(colnames(z), orden)], angle_col=45,
+         fontsize=30, border_color="white", main="z-score (log2 CPM)", legend_breaks=c(-1, 0, 1),
+         cellwidth=110, cellheight=70, treeheight_row=60, treeheight_col=60,
+         filename=paste0(diroutput, "/edgeR_heatmap.png"), width=15.5, height=9)
 #------------------------------------------------------------------
 #------------------------------------------------------------------
+
 
