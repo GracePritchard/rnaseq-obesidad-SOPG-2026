@@ -5,6 +5,7 @@
 [![Scripts](https://img.shields.io/badge/scripts-Bash-4EAA25?logo=gnubash&logoColor=white)](scripts/)
 [![Scripts R](https://img.shields.io/badge/scripts-R-276DC3?logo=r&logoColor=white)](scripts/)
 [![Licencia: GPL v3](https://img.shields.io/badge/licencia-GPLv3-yellow.svg)](LICENSE)
+[![Genes: información detallada](https://img.shields.io/badge/genes-informaci%C3%B3n%20detallada-8A2BE2)](Genes%20mas%20relevantes)
 
 Este repositorio contiene un pipeline de análisis de expresión diferencial a partir de datos de RNA-seq, aplicado a un panel de 37 genes relacionados con la obesidad. 
 Se comparan dos grupos de individuos con sobrepeso/obesidad: **Obeso1** (AbrahamSimpson, HomerSimpson) y **Obeso2** (MargeSimpson, PattyBouvier, SelmaBouvier).
